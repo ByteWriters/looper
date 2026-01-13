@@ -1,8 +1,4 @@
-import type {
-  AudioMessage,
-  BufferReadyPayload,
-  LooperState,
-} from "./types";
+import type { AudioMessage, BufferReadyPayload, LooperState } from "./types";
 
 export class AudioEngine {
   private context: AudioContext | null = null;
@@ -44,7 +40,7 @@ export class AudioEngine {
     this.context = new AudioContext();
     this.sampleRate = this.context.sampleRate;
 
-    await this.context.audioWorklet.addModule("./processor.ts");
+    await this.context.audioWorklet.addModule("/processor.js");
 
     this.workletNode = new AudioWorkletNode(this.context, "looper-processor");
 
